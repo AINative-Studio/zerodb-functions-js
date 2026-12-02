@@ -114,7 +114,7 @@ describe('create()', () => {
     assert.equal(data.hook_name, 'auto-embed');
     assert.equal(fn.calls.length, 1);
     assert.equal(fn.calls[0].method, 'POST');
-    assert.ok(fn.calls[0].url.endsWith('/api/v1/hooks'));
+    assert.ok(fn.calls[0].url.endsWith('/api/v1/zerodb/hooks'));
 
     const sentBody = JSON.parse(fn.calls[0].body);
     assert.equal(sentBody.event_type, 'zerodb.vector.stored');
@@ -210,7 +210,7 @@ describe('get()', () => {
 
     assert.equal(error, null);
     assert.equal(data.id, 'hook-1');
-    assert.ok(fn.calls[0].url.endsWith('/api/v1/hooks/hook-1'));
+    assert.ok(fn.calls[0].url.endsWith('/api/v1/zerodb/hooks/hook-1'));
   });
 
   it('returns error if ID is missing', async () => {
@@ -245,7 +245,7 @@ describe('invoke()', () => {
     assert.equal(error, null);
     assert.equal(data.result, 'ok');
     assert.equal(fn.calls.length, 2);
-    assert.ok(fn.calls[1].url.endsWith('/api/v1/hooks/h-123/invoke'));
+    assert.ok(fn.calls[1].url.endsWith('/api/v1/zerodb/hooks/h-123/invoke'));
     const invokeBody = JSON.parse(fn.calls[1].body);
     assert.deepEqual(invokeBody.payload, { name: 'World' });
   });
@@ -305,7 +305,7 @@ describe('update()', () => {
     assert.equal(error, null);
     assert.equal(fn.calls.length, 1);
     assert.equal(fn.calls[0].method, 'PATCH');
-    assert.ok(fn.calls[0].url.endsWith(`/api/v1/hooks/${uuid}`));
+    assert.ok(fn.calls[0].url.endsWith(`/api/v1/zerodb/hooks/${uuid}`));
     const body = JSON.parse(fn.calls[0].body);
     assert.equal(body.is_active, false);
   });
@@ -324,7 +324,7 @@ describe('update()', () => {
 
     assert.equal(error, null);
     assert.equal(fn.calls.length, 2);
-    assert.ok(fn.calls[1].url.endsWith('/api/v1/hooks/h-abc'));
+    assert.ok(fn.calls[1].url.endsWith('/api/v1/zerodb/hooks/h-abc'));
   });
 
   it('returns 404 if name not found', async () => {
@@ -366,7 +366,7 @@ describe('delete()', () => {
 
     assert.equal(error, null);
     assert.equal(fn.calls.length, 2);
-    assert.ok(fn.calls[1].url.endsWith('/api/v1/hooks/h-del'));
+    assert.ok(fn.calls[1].url.endsWith('/api/v1/zerodb/hooks/h-del'));
   });
 
   it('returns 404 if name not found', async () => {

@@ -53,7 +53,7 @@ function wrapResponse(data, error) {
 // ---------------------------------------------------------------------------
 
 const DEFAULT_BASE_URL = 'https://api.ainative.studio';
-const HOOKS_PATH = '/api/v1/hooks';
+const HOOKS_PATH = '/api/v1/zerodb/hooks';
 
 export class ZeroDBFunctions {
   /**
