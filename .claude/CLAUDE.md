@@ -9,12 +9,12 @@ Serverless functions SDK for ZeroDB database events.
 - Tests: Node.js built-in test runner (`node --test`)
 
 ## API Surface
-- `create(name, config)` — POST /api/v1/hooks
-- `list(options)` — GET /api/v1/hooks
-- `get(id)` — GET /api/v1/hooks/:id
-- `update(nameOrId, config)` — PATCH /api/v1/hooks/:id
-- `delete(nameOrId)` — DELETE /api/v1/hooks/:id
-- `invoke(name, options)` — Resolves hook by name, then POST /api/v1/hooks/:id/invoke
+- `create(name, config)` — POST /api/v1/zerodb/hooks
+- `list(options)` — GET /api/v1/zerodb/hooks
+- `get(id)` — GET /api/v1/zerodb/hooks/:id
+- `update(nameOrId, config)` — PATCH /api/v1/zerodb/hooks/:id
+- `delete(nameOrId)` — DELETE /api/v1/zerodb/hooks/:id
+- `invoke(name, options)` — Resolves hook by name, then POST /api/v1/zerodb/hooks/:id/invoke
 
 ## Commands
 ```bash
