@@ -1,7 +1,7 @@
 {
   "name": "@ainative/zerodb-functions",
   "version": "1.0.1",
-  "description": "ZeroDB Functions — serverless functions triggered by database events. Supabase Edge Functions compatible API.",
+  "description": "ZeroDB Functions \u2014 serverless functions triggered by database events. Supabase Edge Functions compatible API.",
   "main": "index.cjs",
   "module": "index.js",
   "types": "index.d.ts",
@@ -20,7 +20,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test tests/basic.test.js",
+    "test": "node --test tests/*.test.js",
     "test:verbose": "node --test --test-reporter spec tests/basic.test.js"
   },
   "keywords": [
